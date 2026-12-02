@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="180" alt="astrbot_plugin_recall"></p>
+
 # 撤回 astrbot_plugin_recall
 
 撤回机器人自己刚发的消息。只撤自己发的，且只在平台时限内，别人发的消息一条都不碰。
