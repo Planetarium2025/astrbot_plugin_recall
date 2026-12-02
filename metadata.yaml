@@ -1,0 +1,10 @@
+# AstrBot 插件元数据
+name: astrbot_plugin_recall
+display_name: 撤回自己的消息
+short_desc: 撤回机器人自己刚发的消息，普通用户静默忽略
+desc: |
+  撤回插件。支持指令撤回与引用撤回，只撤机器人自己发的、且在平台时限内的消息。preset 模式由代码直接执行，llm 模式由模型输出撤回标记。普通用户的撤回请求静默忽略。core_auth 与 human_reply 均为软依赖，缺失时自动降级，另含协议端能力探测。
+author: 秉烛
+version: 1.0.0
+support_platforms:
+  - aiocqhttp

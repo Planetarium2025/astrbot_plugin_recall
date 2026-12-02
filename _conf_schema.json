@@ -1,0 +1,56 @@
+{
+  "wake_context_mark_temp": {
+    "description": "注入内容标记为临时，不写入会话历史",
+    "type": "bool",
+    "default": true
+  },
+  "recall_enabled": {
+    "description": "撤回功能总开关（管理员可撤回机器人自己发的消息）",
+    "type": "bool",
+    "default": true
+  },
+  "recall_mode": {
+    "description": "撤回的触发方式：preset=预设语言（代码直接撤，不花 token）／llm=让模型自行判断要不要撤",
+    "type": "string",
+    "default": "preset",
+    "hint": "preset：管理员说「撤回刚才那条」就由代码直接撤；llm：把判断权交给模型，它认为该撤时输出 [撤回:N]。普通用户的撤回请求一律不回应"
+  },
+  "recall_window_seconds": {
+    "description": "只撤回这个秒数内发的消息（QQ 群撤回时限约 120 秒）",
+    "type": "float",
+    "default": 110.0,
+    "hint": "超出时限的消息平台不允许撤回，插件会回「撤不掉」"
+  },
+  "recall_max_count": {
+    "description": "一次最多撤回几条",
+    "type": "int",
+    "default": 3
+  },
+  "recall_preset_reply": {
+    "description": "撤回后回的话（llm 模式下模型没写别的内容时用）",
+    "type": "string",
+    "default": "撤回了"
+  },
+  "recall_success_reply": {
+    "description": "撤回成功后回的话（含 {count} 会替换成条数）",
+    "type": "string",
+    "default": "撤回了",
+    "hint": "一句带过即可，留空用默认「撤回了」"
+  },
+  "recall_failed_reply": {
+    "description": "撤回失败时统一回的话",
+    "type": "string",
+    "default": "撤不回了，超时了",
+    "hint": "所有失败情形（超出时限、协议端不支持、找不到消息）都用这一句，不解释机制、不道歉。"
+  },
+  "recall_reply_after": {
+    "description": "撤回后是否回一句",
+    "type": "bool",
+    "default": true
+  },
+  "recall_llm_prompt": {
+    "description": "llm 模式下给模型的判断说明（要求它该撤时只输出 [撤回:N]）",
+    "type": "text",
+    "default": "用户可能希望你撤回某条刚发出去的消息。如果你认为确实该撤回，只输出 [撤回:N]，N 是要撤的条数，1~3，只撤你自己刚发的、且还在时限内的；如果不该撤回，就正常回复，不要输出这个标记。"
+  }
+}
